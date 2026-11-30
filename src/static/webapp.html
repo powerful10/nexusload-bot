@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>NexusLoad — Reward Hub</title>
+  <title>NexusLoad — Sponsor Reward Hub</title>
   <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -12,18 +12,21 @@
 
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #151d30;
-      --accent: #6366f1;
+      --bg: #090d16;
+      --card: #131a2c;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --success: #10b981;
+      --gold: #f59e0b;
     }
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
     }
     body {
       background: var(--bg);
@@ -33,98 +36,116 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 24px;
+      padding: 20px;
       text-align: center;
     }
     .card {
       background: var(--card);
-      border-radius: 24px;
+      border-radius: 28px;
       padding: 32px 24px;
       width: 100%;
       max-width: 420px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--card-border);
       position: relative;
-      overflow: hidden;
     }
     .badge {
-      background: rgba(99, 102, 241, 0.18);
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
       color: #a5b4fc;
-      padding: 8px 16px;
+      padding: 6px 14px;
       border-radius: 9999px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       display: inline-block;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       letter-spacing: 0.5px;
     }
     h1 {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1.5;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
-    .reward-pill {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 16px;
+    .reward-box {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 18px;
       padding: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       color: var(--success);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn {
-      width: 100%;
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 18px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.45);
-      transition: all 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
     }
+    .btn {
+      width: 100%;
+      background: var(--accent-grad);
+      color: #fff;
+      border: none;
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
     .btn:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: none;
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      padding: 14px;
+    }
+    .btn-return {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+      display: none;
     }
     .btn:disabled {
-      background: #252e42;
+      background: #1e2638;
       color: #64748b;
       cursor: not-allowed;
       box-shadow: none;
     }
-    .timer {
-      margin-top: 18px;
-      font-size: 0.85rem;
+    .timer-display {
+      margin: 16px 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: none;
+    }
+    .status-msg {
+      font-size: 0.88rem;
       color: var(--text-muted);
+      margin-top: 12px;
+      min-height: 20px;
     }
-    .direct-link-fallback {
+    .footer-note {
       margin-top: 20px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #64748b;
-    }
-    .direct-link-fallback a {
-      color: #818cf8;
-      text-decoration: none;
     }
   </style>
 </head>
@@ -132,21 +153,36 @@
 
   <div class="card">
     <div class="badge">💎 REWARD VAULT</div>
-    <h1>Unlock Fast Media & AI</h1>
-    <p>Watch a short sponsor video or offer to instantly recharge <b>+3 VIP Credits</b> for 4K video downloads & AI art.</p>
+    <h1>Watch Sponsor & Earn</h1>
+    <p>Watch short sponsor announcements or browse offers to instantly recharge <b>+3 VIP Credits</b> for HD downloads & AI Art.</p>
 
-    <div class="reward-pill">
-      <span>⚡</span> +3 Energy Credits
+    <div class="reward-box">
+      <span>⚡</span> +3 VIP Energy Credits
     </div>
 
-    <button id="adBtn" class="btn" onclick="playRewardedAd()">
-      <span>▶ Watch Sponsor Ad</span>
+    <!-- Main Rewarded Ad Button -->
+    <button id="adBtn" class="btn" onclick="startRewardedFlow()">
+      <span>▶ Watch Sponsor Spotlight</span>
     </button>
 
-    <div id="statusText" class="timer">Ready to earn credits</div>
+    <!-- Sponsor Direct Offer Button -->
+    <button id="directBtn" class="btn btn-secondary" onclick="startDirectOfferFlow()">
+      <span>🎁 Browse Sponsor Offer (10s)</span>
+    </button>
 
-    <div class="direct-link-fallback">
-      Trouble loading ad? <a href="#" onclick="openDirectLink()">Click here to open sponsor offer</a>
+    <!-- Return to Bot Button (Appears when timer completes) -->
+    <button id="returnBtn" class="btn btn-return" onclick="returnToBot()">
+      <span>✅ Credits Added! Return to Bot ↩</span>
+    </button>
+
+    <div id="timerDisplay" class="timer-display">
+      ⏳ Viewing sponsor offer: <span id="countdown">10</span>s...
+    </div>
+
+    <div id="statusMsg" class="status-msg">Tap a sponsor option to begin</div>
+
+    <div class="footer-note">
+      Monetag Verified Publisher Zone 12385953
     </div>
   </div>
 
@@ -161,7 +197,7 @@
     const userId = urlParams.get('user_id') || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : null);
     const directLink = urlParams.get('ad_link') || "https://uplcm.com/4/12385947";
 
-    // Initialize Monetag In-App Interstitial if available
+    // Monetag In-App Interstitial configuration
     window.addEventListener('load', () => {
       if (typeof show_12385953 === 'function') {
         try {
@@ -176,105 +212,121 @@
             }
           });
         } catch (e) {
-          console.warn("In-app interstitial init note:", e);
+          console.warn("In-app init note:", e);
         }
       }
     });
 
-    async function playRewardedAd() {
+    // Flow 1: Rewarded Video / Interstitial Ad
+    function startRewardedFlow() {
       if (!userId) {
-        alert("Please open this page inside your Telegram Bot!");
+        alert("Please access this Reward Hub through your Telegram Bot!");
         return;
       }
 
-      const btn = document.getElementById('adBtn');
-      const statusText = document.getElementById('statusText');
+      const adBtn = document.getElementById('adBtn');
+      const directBtn = document.getElementById('directBtn');
+      const statusMsg = document.getElementById('statusMsg');
 
-      btn.disabled = true;
-      btn.innerText = "Loading Sponsor Video...";
-      statusText.innerText = "Connecting to Monetag ad network...";
+      adBtn.disabled = true;
+      directBtn.disabled = true;
+      adBtn.innerText = "Loading Video Ad...";
+      statusMsg.innerText = "Connecting to Monetag ad exchange...";
 
-      // Check if Monetag Rewarded Interstitial SDK is ready
       if (typeof show_12385953 === 'function') {
-        try {
-          // Attempt Rewarded Interstitial
-          show_12385953().then(() => {
-            // Success: User watched rewarded ad
-            claimReward();
-          }).catch(err => {
-            console.log("Interstitial fallback to popup or direct link:", err);
-            // Fallback to Rewarded Popup
-            show_12385953('pop').then(() => {
-              claimReward();
-            }).catch(e => {
-              // Fallback to SmartLink
-              openDirectLinkWithTimer();
-            });
+        // Try Rewarded Interstitial
+        show_12385953().then(() => {
+          claimCreditsAndShowReturn();
+        }).catch(() => {
+          // Fallback to Pop ad
+          show_12385953('pop').then(() => {
+            claimCreditsAndShowReturn();
+          }).catch(() => {
+            // Fallback to direct sponsor offer with countdown
+            startDirectOfferFlow();
           });
-        } catch (err) {
-          openDirectLinkWithTimer();
-        }
+        });
       } else {
-        // Fallback to SmartLink / Direct Link
-        openDirectLinkWithTimer();
+        startDirectOfferFlow();
       }
     }
 
-    function openDirectLink() {
+    // Flow 2: Direct Sponsor Link with mandatory 10-second timer
+    function startDirectOfferFlow() {
+      const adBtn = document.getElementById('adBtn');
+      const directBtn = document.getElementById('directBtn');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const countdownSpan = document.getElementById('countdown');
+      const statusMsg = document.getElementById('statusMsg');
+
+      adBtn.disabled = true;
+      directBtn.disabled = true;
+
+      // Open sponsor offer in browser
       if (tg && tg.openLink) {
         tg.openLink(directLink);
       } else {
         window.open(directLink, '_blank');
       }
-    }
 
-    function openDirectLinkWithTimer() {
-      const btn = document.getElementById('adBtn');
-      const statusText = document.getElementById('statusText');
+      timerDisplay.style.display = "block";
+      statusMsg.innerText = "Viewing sponsor page. Please wait for timer to credit your reward...";
 
-      openDirectLink();
+      let secondsLeft = 10;
+      countdownSpan.innerText = secondsLeft;
 
-      btn.innerText = "Viewing Sponsor Offer...";
-      let count = 8;
-      const interval = setInterval(() => {
-        count--;
-        if (count > 0) {
-          statusText.innerText = `Verifying sponsor view (${count}s)...`;
-        } else {
-          clearInterval(interval);
-          claimReward();
+      const countdownInterval = setInterval(() => {
+        secondsLeft--;
+        countdownSpan.innerText = secondsLeft;
+
+        if (secondsLeft <= 0) {
+          clearInterval(countdownInterval);
+          timerDisplay.style.display = "none";
+          claimCreditsAndShowReturn();
         }
       }, 1000);
     }
 
-    async function claimReward() {
-      const btn = document.getElementById('adBtn');
-      const statusText = document.getElementById('statusText');
+    // Claim reward on server and show Return Button
+    async function claimCreditsAndShowReturn() {
+      const adBtn = document.getElementById('adBtn');
+      const directBtn = document.getElementById('directBtn');
+      const returnBtn = document.getElementById('returnBtn');
+      const statusMsg = document.getElementById('statusMsg');
 
-      statusText.innerText = "Crediting your account...";
+      statusMsg.innerText = "Verifying view & adding +3 credits...";
 
       try {
         const resp = await fetch(`/api/reward-callback?user_id=${userId}`, { method: 'POST' });
         const data = await resp.json();
 
         if (data.success) {
-          statusText.innerText = `🎉 Success! Current Credits: ${data.credits}`;
-          btn.innerText = "✅ Reward Added (+3 Credits)";
+          statusMsg.innerText = `🎉 +3 Credits Added! New Balance: ${data.credits}`;
+          adBtn.style.display = "none";
+          directBtn.style.display = "none";
+          returnBtn.style.display = "flex";
+
           if (tg && tg.HapticFeedback) {
             tg.HapticFeedback.notificationOccurred('success');
           }
-          setTimeout(() => {
-            if (tg) tg.close();
-          }, 1500);
         } else {
-          statusText.innerText = "Could not credit account. Please try again.";
-          btn.disabled = false;
-          btn.innerText = "▶ Watch Sponsor Ad";
+          statusMsg.innerText = "Could not credit account. Please try again.";
+          adBtn.disabled = false;
+          directBtn.disabled = false;
         }
       } catch (err) {
-        statusText.innerText = "Network error. Please try again.";
-        btn.disabled = false;
-        btn.innerText = "▶ Watch Sponsor Ad";
+        statusMsg.innerText = "Network issue. Please try again.";
+        adBtn.disabled = false;
+        directBtn.disabled = false;
+      }
+    }
+
+    // Return to bot
+    function returnToBot() {
+      if (tg) {
+        tg.close();
+      } else {
+        window.location.href = "https://t.me/NexusLoadAIBot";
       }
     }
   </script>
