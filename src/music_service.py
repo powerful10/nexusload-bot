@@ -8,7 +8,7 @@ import json
 from src.config import settings
 
 async def search_and_download_music(query: str) -> dict:
-    """Search YouTube for music, extract audio to high quality MP3."""
+    """Search YouTube for music using mobile player emulation to bypass Sign In bot-checks, extracting to 192kbps MP3."""
     out_id = uuid.uuid4().hex[:8]
     output_template = os.path.join(settings.DOWNLOAD_DIR, f"music_{out_id}.%(ext)s")
     os.makedirs(settings.DOWNLOAD_DIR, exist_ok=True)
@@ -19,6 +19,11 @@ async def search_and_download_music(query: str) -> dict:
         'noplaylist': True,
         'quiet': True,
         'default_search': 'ytsearch1:',
+        'extractor_args': {
+            'youtube': {
+                'player_client': ['android', 'ios', 'web_creator']
+            }
+        },
         'postprocessors': [{
             'key': 'FFmpegExtractAudio',
             'preferredcodec': 'mp3',
@@ -31,7 +36,9 @@ async def search_and_download_music(query: str) -> dict:
 
     def _download():
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(query, download=True)
+            # If query is not a direct URL, search specifically for the track audio
+            search_query = query if query.startswith("http") else f"{query} audio"
+            info = ydl.extract_info(search_query, download=True)
             if 'entries' in info and info['entries']:
                 entry = info['entries'][0]
             else:
@@ -61,11 +68,8 @@ async def fetch_lyrics(title: str, artist: str = "") -> dict:
     loop = asyncio.get_running_loop()
 
     def _get_lyrics():
-        # Clean title (remove (Official Video), [Audio], etc.)
         import re
         clean_title = re.sub(r'\(.*?\)|\[.*?\]', '', title).strip()
-        
-        # Try search endpoint first for fuzzy match
         params = urllib.parse.urlencode({'q': f"{clean_title} {artist}".strip()})
         search_url = f"https://lrclib.net/api/search?{params}"
         req = urllib.request.Request(search_url, headers={'User-Agent': 'NexusLoadBot/1.0'})
