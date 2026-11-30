@@ -24,6 +24,15 @@ def init_db():
         completed INTEGER DEFAULT 0
     );
     """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS music_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        track_title TEXT,
+        artist TEXT,
+        played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    """)
     conn.commit()
     conn.close()
 
@@ -95,4 +104,53 @@ def get_stats():
     return {
         "total_users": row[0] if row else 0,
         "total_ads_watched": row[1] if row else 0
+    }
+
+def record_music_play(user_id: int, title: str, artist: str):
+    conn = sqlite3.connect(settings.DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO music_history (user_id, track_title, artist) VALUES (?, ?, ?)",
+        (user_id, title, artist)
+    )
+    conn.commit()
+    conn.close()
+
+def get_user_music_stats(user_id: int):
+    conn = sqlite3.connect(settings.DB_PATH)
+    cursor = conn.cursor()
+    
+    # Total tracks played
+    cursor.execute("SELECT COUNT(*) FROM music_history WHERE user_id = ?", (user_id,))
+    total_tracks = cursor.fetchone()[0]
+
+    # Top artist
+    cursor.execute("""
+        SELECT artist, COUNT(*) as cnt 
+        FROM music_history 
+        WHERE user_id = ? AND artist != '' AND artist != 'Unknown Artist'
+        GROUP BY artist 
+        ORDER BY cnt DESC 
+        LIMIT 1
+    """, (user_id,))
+    top_artist_row = cursor.fetchone()
+    top_artist = top_artist_row[0] if top_artist_row else "None yet"
+
+    # Most repeated track
+    cursor.execute("""
+        SELECT track_title, COUNT(*) as cnt 
+        FROM music_history 
+        WHERE user_id = ?
+        GROUP BY track_title 
+        ORDER BY cnt DESC 
+        LIMIT 1
+    """, (user_id,))
+    top_track_row = cursor.fetchone()
+    top_track = f"{top_track_row[0]} ({top_track_row[1]}x)" if top_track_row else "None yet"
+
+    conn.close()
+    return {
+        "total_tracks": total_tracks,
+        "top_artist": top_artist,
+        "top_track": top_track
     }
