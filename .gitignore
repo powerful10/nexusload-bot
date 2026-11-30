@@ -1,0 +1,16 @@
+# Environment & secrets
+.env
+*.env.local
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local runtime artifacts & databases
+downloads/
+*.db
+*.sqlite
+*.log
+cloudflared

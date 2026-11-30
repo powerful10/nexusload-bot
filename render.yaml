@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nexusload-bot
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+      - key: MONETAG_DIRECT_LINK
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: DAILY_FREE_LIMIT
+        value: "2"
+      - key: REWARD_PER_AD
+        value: "3"
