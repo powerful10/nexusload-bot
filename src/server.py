@@ -1,7 +1,7 @@
 import os
 from fastapi import FastAPI, Query, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
-from src.database import add_credits_for_ad
+from src.database import add_credits_for_ad, get_stats
 from src.config import settings
 
 server_app = FastAPI()
@@ -10,6 +10,11 @@ server_app = FastAPI()
 @server_app.get("/health")
 async def health_check():
     return JSONResponse(content={"status": "ok", "service": "NexusLoadBot"})
+
+@server_app.get("/api/stats")
+async def public_stats():
+    stats = get_stats()
+    return JSONResponse(content={"status": "ok", "stats": stats})
 
 @server_app.get("/webapp", response_class=HTMLResponse)
 async def serve_webapp(user_id: int = Query(...)):

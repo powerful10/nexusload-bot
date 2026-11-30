@@ -85,3 +85,14 @@ def add_credits_for_ad(user_id: int, count: int = None):
     conn.commit()
     conn.close()
     return res[0] if res else reward
+
+def get_stats():
+    conn = sqlite3.connect(settings.DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("SELECT COUNT(*), COALESCE(SUM(total_ads_watched), 0) FROM users")
+    row = cursor.fetchone()
+    conn.close()
+    return {
+        "total_users": row[0] if row else 0,
+        "total_ads_watched": row[1] if row else 0
+    }

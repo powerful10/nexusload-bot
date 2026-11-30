@@ -6,7 +6,7 @@ from aiogram.filters import CommandStart, Command
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, FSInputFile, WebAppInfo
 
 from src.config import settings
-from src.database import init_db, get_or_create_user, deduct_credit
+from src.database import init_db, get_or_create_user, deduct_credit, get_stats
 from src.downloader import download_media
 from src.ai_service import generate_ai_image
 from src.server import server_app
@@ -81,6 +81,16 @@ async def cmd_balance(message: types.Message):
         f"👁 **Sponsor Ads Watched**: `{user_info['total_ads_watched']}`",
         parse_mode="Markdown",
         reply_markup=get_action_keyboard(user_id)
+    )
+
+@dp.message(Command("stats"))
+async def cmd_stats(message: types.Message):
+    stats = get_stats()
+    await message.answer(
+        f"📊 **NexusLoad Bot Analytics**\n\n"
+        f"👥 **Total Registered Users**: `{stats['total_users']}`\n"
+        f"🎬 **Total Sponsor Ads Watched**: `{stats['total_ads_watched']}`",
+        parse_mode="Markdown"
     )
 
 @dp.message(Command("ai"))
